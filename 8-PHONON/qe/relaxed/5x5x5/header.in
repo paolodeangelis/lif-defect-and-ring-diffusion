@@ -1,0 +1,30 @@
+&CONTROL
+   calculation      = 'scf'
+   tstress          = .true.
+   tprnfor          = .true.
+   outdir           = './out'
+   prefix           = 'LiF'
+   pseudo_dir       = './PP'
+/
+&SYSTEM
+   ibrav            = 0
+   ecutwfc          = 110
+   occupations      = 'smearing'
+   degauss          = 0.005
+   smearing         = 'gaussian'
+   ntyp             = 2
+   nat              = 250
+/
+&ELECTRONS
+   electron_maxstep = 500
+   conv_thr         = 5e-07
+   mixing_mode      = 'local-TF'
+   mixing_beta      = 0.2
+   diagonalization  = 'david'
+/
+&IONS
+/
+&CELL
+/
+
+K_POINTS gamma

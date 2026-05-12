@@ -1,0 +1,28 @@
+# Core scientific Python stack inferred from release scripts and notebooks.
+numpy
+pandas
+scipy
+matplotlib
+seaborn
+statsmodels
+tqdm
+
+# Atomistic structures, trajectories, and descriptors.
+ase
+pymatgen
+dscribe
+scikit-learn
+joblib
+
+# DeepMD / model checks.
+deepmd-kit
+
+# Optional utilities used by some scripts/notebooks.
+psutil
+pyevtk
+jax
+jaxlib
+ipykernel
+jupyterlab
+notebook
+

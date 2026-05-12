@@ -1,0 +1,106 @@
+{
+  "title": "Exploring Lithium Diffusion in LiF with Machine Learning Potentials: From Point Defects to Collective Ring Diffusion",
+  "description": "Reproducibility repository for the LiF MLIP article. Contains lightweight inputs, scripts, cleaned notebooks, workflow documentation, and manifests. Heavy QE outputs, DeepMD datasets, final models, and selected support data are staged separately for Zenodo.",
+  "creators": [
+    {
+      "name": "De Angelis, Paolo",
+      "orcid": "0000-0003-1866-2988",
+      "affiliation": "Department of Energy Galileo Ferraris, Politecnico di Torino; Laboratory of Atomistic Simulations, Italian Institute of Technology"
+    },
+    {
+      "name": "Raucci, Umberto",
+      "orcid": "0000-0002-8219-224X",
+      "affiliation": "Laboratory of Atomistic Simulations, Italian Institute of Technology"
+    },
+    {
+      "name": "Mambretti, Francesco",
+      "orcid": "0000-0002-3712-3595",
+      "affiliation": "Laboratory of Atomistic Simulations, Italian Institute of Technology"
+    },
+    {
+      "name": "Fasano, Matteo",
+      "orcid": "0000-0002-3997-3681",
+      "affiliation": "Department of Energy Galileo Ferraris, Politecnico di Torino"
+    },
+    {
+      "name": "Chiavazzo, Eliodoro",
+      "orcid": "0000-0001-6165-7434",
+      "affiliation": "Department of Energy Galileo Ferraris, Politecnico di Torino; Istituto Nazionale di Ricerca Metrologica"
+    },
+    {
+      "name": "Asinari, Pietro",
+      "orcid": "0000-0003-1814-3846",
+      "affiliation": "Department of Energy Galileo Ferraris, Politecnico di Torino; Istituto Nazionale di Ricerca Metrologica"
+    },
+    {
+      "name": "Parrinello, Michele",
+      "orcid": "0000-0001-6550-3272",
+      "affiliation": "Laboratory of Atomistic Simulations, Italian Institute of Technology"
+    }
+  ],
+  "contributors": [
+    {
+      "name": "De Angelis, Paolo",
+      "orcid": "0000-0003-1866-2988",
+      "type": "DataManager",
+      "affiliation": "Department of Energy Galileo Ferraris, Politecnico di Torino; Laboratory of Atomistic Simulations, Italian Institute of Technology"
+    },
+    {
+      "name": "Raucci, Umberto",
+      "orcid": "0000-0002-8219-224X",
+      "type": "Supervisor",
+      "affiliation": "Laboratory of Atomistic Simulations, Italian Institute of Technology"
+    },
+    {
+      "name": "Mambretti, Francesco",
+      "orcid": "0000-0002-3712-3595",
+      "type": "Researcher",
+      "affiliation": "Laboratory of Atomistic Simulations, Italian Institute of Technology"
+    },
+    {
+      "name": "Fasano, Matteo",
+      "orcid": "0000-0002-3997-3681",
+      "type": "Researcher",
+      "affiliation": "Department of Energy Galileo Ferraris, Politecnico di Torino"
+    },
+    {
+      "name": "Chiavazzo, Eliodoro",
+      "orcid": "0000-0001-6165-7434",
+      "type": "Supervisor",
+      "affiliation": "Department of Energy Galileo Ferraris, Politecnico di Torino; Istituto Nazionale di Ricerca Metrologica"
+    },
+    {
+      "name": "Asinari, Pietro",
+      "orcid": "0000-0003-1814-3846",
+      "type": "Supervisor",
+      "affiliation": "Department of Energy Galileo Ferraris, Politecnico di Torino; Istituto Nazionale di Ricerca Metrologica"
+    },
+    {
+      "name": "Parrinello, Michele",
+      "orcid": "0000-0001-6550-3272",
+      "type": "ProjectLeader",
+      "affiliation": "Laboratory of Atomistic Simulations, Italian Institute of Technology"
+    }
+  ],
+  "keywords": [
+    "LiF",
+    "lithium diffusion",
+    "machine learning interatomic potential",
+    "DeepMD",
+    "Quantum ESPRESSO",
+    "LAMMPS",
+    "PLUMED",
+    "ring diffusion",
+    "active learning"
+  ],
+  "license": "other-open",
+  "upload_type": "dataset",
+  "notes": "This work was supported by ISCRA project IsB29 NEXT-LIB, which provided access to the LEONARDO supercomputer hosted by CINECA. E.C. acknowledges funding under the National Recovery and Resilience Plan (NRRP), Mission 4 Component 2 Investment 1.3, Call for tender No. 1561 of 11.10.2022 of the Ministero dell'Università e della Ricerca (MUR), funded by the European Union - NextGenerationEU.",
+  "related_identifiers": [
+    {
+      "identifier": "10.1038/s41524-026-02132-8",
+      "relation": "isSupplementTo",
+      "scheme": "doi"
+    }
+  ]
+}

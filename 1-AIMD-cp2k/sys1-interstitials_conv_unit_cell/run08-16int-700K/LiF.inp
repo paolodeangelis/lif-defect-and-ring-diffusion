@@ -1,0 +1,153 @@
+&GLOBAL
+  PROJECT LiF 
+  RUN_TYPE MD
+  PRINT_LEVEL LOW
+  &TIMINGS
+     THRESHOLD 0.000001
+  &END
+&END GLOBAL
+
+&MOTION
+  &MD
+    ENSEMBLE NVT
+    STEPS 200000
+    TIMESTEP [fs] 0.5
+    TEMPERATURE 700
+    &THERMOSTAT
+      TYPE CSVR
+      &CSVR
+        TIMECON 10. !super aggressive 10
+      &END CSVR
+    &END THERMOSTAT
+  &END MD
+
+&PRINT
+     &VELOCITIES OFF
+     &END
+     &FORCES
+      &EACH
+         MD 50
+      &END
+     &END
+     &TRAJECTORY
+      &EACH
+         MD 5
+      &END
+     &END
+     &RESTART
+      &EACH
+          MD 1
+      &END
+     &END
+     &RESTART_HISTORY
+       &EACH
+          MD 50
+       &END
+     &END
+  &END PRINT
+
+!  &FREE_ENERGY
+!    &METADYN
+!       USE_PLUMED .TRUE.
+!       PLUMED_INPUT_FILE ./plumed.dat
+!    &END METADYN
+!  &END FREE_ENERGY
+
+&END MOTION
+
+&EXT_RESTART
+  EXTERNAL_FILE LiF-1.restart
+&END EXT_RESTART
+
+&FORCE_EVAL 
+ METHOD QS
+
+  &DFT
+    &LS_SCF
+      EXTRAPOLATION_ORDER 3
+      ! TRS4, does not need an estimate for the chemical potential
+      PURIFICATION_METHOD TRS4
+      ! threshold used to determine sparsity and thus speed and accuracy
+      EPS_FILTER 1E-7
+      ! convergence for the SCF
+      EPS_SCF    1E-5
+      ! chemical potential, an energy from within in the HOMO-LUMO gap
+      S_PRECONDITIONER ATOMIC
+    &END LS_SCF
+
+    ! BASIS_SET_FILE_NAME  BASIS_MOLOPT_UZH 
+    ! POTENTIAL_FILE_NAME  POTENTIAL_UZH
+    BASIS_SET_FILE_NAME  BASIS_MOLOPT_UserDef 
+    POTENTIAL_FILE_NAME  POTENTIAL_UserDef
+
+    &MGRID
+      CUTOFF 240
+      REL_CUTOFF 60
+      NGRIDS 4
+    &END MGRID
+
+    &QS
+      EPS_DEFAULT 1.0E-10
+      EXTRAPOLATION_ORDER 3
+    &END QS
+
+    &SCF
+!      SCF_GUESS ATOMIC
+      SCF_GUESS     RESTART
+      &OT ON
+        MINIMIZER DIIS
+        CHOLESKY INVERSE
+        PRECONDITIONER FULL_KINETIC
+        PRECOND_SOLVER INVERSE_CHOLESKY
+        STEPSIZE 0.4
+      &END OT
+      EPS_SCF      5.0E-6
+      MAX_SCF      500
+      CHOLESKY INVERSE
+!      &DIAGONALIZATION ON
+!        ALGORITHM OT
+!      &END DIAGONALIZATION
+      &MIXING  T
+        METHOD BROYDEN_MIXING_NEW
+        ALPHA 0.4
+        NBROYDEN 8
+      &END MIXING
+
+    &END SCF
+
+    &XC
+      &XC_FUNCTIONAL PBE
+      &END XC_FUNCTIONAL
+    &END XC
+ 
+  &END DFT
+
+  &SUBSYS
+    SEED 703234
+    &CELL
+      ABC 12.250284 12.250284 12.250284
+	  SYMMETRY CUBIC 
+	  PERIODIC XYZ
+    &END CELL
+
+    &TOPOLOGY
+      COORD_FILE_FORMAT XYZ
+      COORD_FILE_NAME geom.xyz
+    &END TOPOLOGY
+
+    &KIND Li 
+      ! BASIS_SET TZVP-MOLOPT-PBE-GTH-q3 
+      ! BASIS_SET ORB DZVP-MOLOPT-PBE-GTH-q3
+      BASIS_SET ORB SZV-MOLOPT-SR-GTH-q3
+      POTENTIAL GTH-PBE-q3
+    &END KIND
+    &KIND F 
+      ! BASIS_SET TZVP-MOLOPT-PBE-GTH-q7 
+      ! BASIS_SET ORB DZVP-MOLOPT-PBE-GTH-q7
+      BASIS_SET ORB SZV-MOLOPT-SR-GTH-q7
+      POTENTIAL GTH-PBE-q7 
+    &END KIND
+  &END SUBSYS
+
+&END FORCE_EVAL
+

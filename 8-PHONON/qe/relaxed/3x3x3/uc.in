@@ -1,0 +1,50 @@
+&CONTROL
+   calculation      = 'scf'
+   tstress          = .false.
+   tprnfor          = .true.
+   outdir           = './out'
+   prefix           = 'LiF'
+   pseudo_dir       = './PP'
+/
+&SYSTEM
+   ibrav            = 0
+   ecutwfc          = 110
+   occupations      = 'smearing'
+   degauss          = 0.005
+   smearing         = 'gaussian'
+   ntyp             = 2
+   nat              = 8
+/
+&ELECTRONS
+   electron_maxstep = 500
+   conv_thr         = 5e-07
+   mixing_mode      = 'local-TF'
+   mixing_beta      = 0.2
+   diagonalization  = 'david'
+/
+&IONS
+/
+&CELL
+/
+
+ATOMIC_SPECIES
+Li 6.94 Li.pbe-s-kjpaw_psl.1.0.0.UPF
+F 18.998403163 F.pbe-n-kjpaw_psl.1.0.0.UPF
+
+K_POINTS gamma
+
+CELL_PARAMETERS angstrom
+3.90143000000000 0.00000000000000 0.00000000000000
+0.00000000000000 3.90143000000000 0.00000000000000
+0.00000000000000 0.00000000000000 3.90143000000000
+
+ATOMIC_POSITIONS crystal
+Li 0.0000000000 0.0000000000 0.0000000000 
+Li 0.0000000000 0.5000000000 0.5000000000 
+Li 0.5000000000 0.0000000000 0.5000000000 
+Li 0.5000000000 0.5000000000 0.0000000000 
+F 0.5000000000 0.0000000000 0.0000000000 
+F 0.5000000000 0.5000000000 0.5000000000 
+F 0.0000000000 0.0000000000 0.5000000000 
+F 0.0000000000 0.5000000000 0.0000000000 
+

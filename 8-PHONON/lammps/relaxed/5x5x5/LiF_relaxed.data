@@ -1,0 +1,18 @@
+0-Initial_Conf/0-cu-relax/primitive/LiF_relaxed.data (written by ASE) 
+
+2 	 atoms 
+2  atom types
+0.0       2.758727609324632  xlo xhi
+0.0      2.3891281917966434  ylo yhi
+0.0      2.2524916607244809  zlo zhi
+    -1.3793638046623156     -1.3793638046623156     0.79637606393221372  xy xz yz
+
+Atom Type Labels
+1 Li
+2 F
+
+
+Atoms 
+
+     1   Li                       0                       0                       0
+     2   F      2.7587276093246329      1.5927521278644285      1.1262458303622405

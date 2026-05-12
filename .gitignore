@@ -1,0 +1,46 @@
+# Python / notebooks
+__pycache__/
+.ipynb_checkpoints/
+*.pyc
+
+# Large simulation outputs
+*.pwo
+*.npy
+*.npz
+*.lammpstrj
+log.lammps*
+model_devi.out
+model_devi.log
+dump.*/
+results.*/
+restart*
+
+# DeepMD heavy outputs
+train/
+valid/
+set.00*/
+frozen_model*.pb
+
+# QE / active-learning heavy folders
+results/
+QE/
+QE-dft/
+NNMD-confs/
+
+# Local environments and temporary output
+venv/
+.venv/
+codex_outputs/
+codex*
+
+AGENTS.md
+ARTICLE_REPRODUCIBILITY_MATRIX.md
+CHECKLIST.md
+ENVIRONMENT_NOTES.md
+EXPECTED_RELEASE_TREE.md
+FOLDER_STRUCTURE.md
+PLAN.md
+RELEASE_READINESS_EVIDENCE.md
+REPORT_PLAN.md
+WORKING_DIR_ANALYSIS.md
+ZENODO_METADATA_TODO.md

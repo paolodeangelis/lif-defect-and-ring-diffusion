@@ -1,0 +1,41 @@
+#Apply a bias to the coordinates of atoms close to the vacancy
+
+UNITS LENGTH=A
+
+Li_int: GROUP ATOMS=1001
+Li_box_i: GROUP ATOMS=1,126,251,376
+a1: FIXEDATOM AT=5.,5.,5.
+
+p_int: POSITION ATOM=Li_int NOPBC
+
+p_i1: POSITION ATOM=1 NOPBC
+p_i2: POSITION ATOM=126 NOPBC
+p_i3: POSITION ATOM=251 NOPBC
+p_i4: POSITION ATOM=376 NOPBC
+
+dc1: DISTANCE ATOMS=Li_int,a1
+d_int: DISTANCES GROUPA=a1 GROUPB=Li_int
+
+dr_int: DISTANCES GROUPA=a1 GROUPB=Li_int
+dr_boxi: DISTANCES GROUPA=a1 GROUPB=Li_box_i
+
+d_boxi: DISTANCES GROUPA=a1 GROUPB=Li_box_i MAX={BETA=0.5}  MIN={BETA=2.0}  MEAN
+
+
+# walls int
+# uwr_int: UWALLS DATA=dr_int AT=2.6 KAPPA=1000.0
+# uwr_boxi: UWALLS DATA=dr_boxi AT=2.6 KAPPA=1000.0
+
+OPES_METAD ...
+    LABEL=my_opes
+    ARG=p_int.x,p_int.y
+    PACE=1000
+    BARRIER=85
+    TEMP=$TEMP_HOLDER
+    STATE_WFILE=BiasState.data
+    STATE_WSTRIDE=1000000
+    STORE_STATES
+... OPES_METAD
+
+PRINT ARG=* FILE=COLVAR STRIDE=100
+FLUSH STRIDE=100
